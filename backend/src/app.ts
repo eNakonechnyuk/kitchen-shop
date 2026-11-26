@@ -10,7 +10,13 @@ app.get("/api/health", (req, res) => {
 
 app.get("/api/kitchens", async (req, res) => {
   try {
-    const kitchens = await prisma.kitchen.findMany();
+    
+const kitchens = await prisma.kitchen.findMany({
+  include: {
+    images: true,
+  },
+});
+
 
     res.json(kitchens);
   } catch (error) {
